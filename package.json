@@ -49,6 +49,8 @@
     "lint": "expo lint",
     "stamp:version": "node scripts/stamp-version.js",
     "build:web": "node scripts/stamp-version.js && expo export --platform web && node scripts/postbuild-pwa.js",
+    "build:pages": "node -e \"process.env.EXPO_PUBLIC_BASE_PATH='/Coinly'; require('child_process').execSync('npm run build:web', {stdio:'inherit', env: process.env})\"",
+    "deploy:pages": "npm run build:pages && node scripts/deploy-gh-pages.js",
     "serve:web": "node scripts/serve-pwa.js"
   },
   "private": true,

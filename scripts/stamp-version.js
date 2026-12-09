@@ -11,11 +11,14 @@ const buildId =
 const builtAt = now.toISOString();
 const version = pkg.version || '1.0.0';
 
+const rawBase = process.env.EXPO_PUBLIC_BASE_PATH || '';
+const basePath = rawBase ? `/${rawBase.replace(/^\/+|\/+$/g, '')}` : '';
+
 const publicDir = path.join(root, 'public');
 fs.mkdirSync(publicDir, { recursive: true });
 fs.writeFileSync(
   path.join(publicDir, 'version.json'),
-  JSON.stringify({ version, buildId, builtAt }, null, 2) + '\n',
+  JSON.stringify({ version, buildId, builtAt, basePath }, null, 2) + '\n',
   'utf8',
 );
 
@@ -23,8 +26,8 @@ const constantsDir = path.join(root, 'src', 'constants');
 fs.mkdirSync(constantsDir, { recursive: true });
 fs.writeFileSync(
   path.join(constantsDir, 'buildInfo.ts'),
-  `export const BUILD_INFO = {\n  version: '${version}',\n  buildId: '${buildId}',\n  builtAt: '${builtAt}',\n} as const;\n`,
+  `export const BUILD_INFO = {\n  version: '${version}',\n  buildId: '${buildId}',\n  builtAt: '${builtAt}',\n  basePath: '${basePath}',\n} as const;\n`,
   'utf8',
 );
 
-console.log(`Stamped Coinly build: v${version} (${buildId})`);
+console.log(`Stamped Coinly build: v${version} (${buildId}) basePath="${basePath}"`);

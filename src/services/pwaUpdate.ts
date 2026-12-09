@@ -40,7 +40,8 @@ export async function checkForPwaUpdate(): Promise<PwaUpdateInfo> {
     return base;
   }
 
-  const resp = await fetch(`/version.json?t=${Date.now()}`, {
+  const basePath = BUILD_INFO.basePath || '';
+  const resp = await fetch(`${basePath}/version.json?t=${Date.now()}`, {
     cache: 'no-store',
   });
   if (!resp.ok) {

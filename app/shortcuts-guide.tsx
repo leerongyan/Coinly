@@ -6,6 +6,7 @@ import React, { useMemo } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { Card } from '@/src/components/common/Primitives';
 import { useAppTheme } from '@/src/components/common/ThemeProvider';
+import { BUILD_INFO } from '@/src/constants/buildInfo';
 import { useAppStore } from '@/src/store/useAppStore';
 import { showAlert } from '@/src/utils/dialog';
 
@@ -17,7 +18,7 @@ export default function ShortcutsGuideScreen() {
 
   const dynamicBaseUrl = useMemo(() => {
     if (Platform.OS === 'web' && typeof window !== 'undefined') {
-      return `${window.location.origin}/ai-capture`;
+      return `${window.location.origin}${BUILD_INFO.basePath || ''}/ai-capture`;
     }
     return Linking.createURL('ai-capture');
   }, []);

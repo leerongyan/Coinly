@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coinly-pwa-v1';
+const CACHE_NAME = 'coinly-pwa-v2';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -35,10 +35,13 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  const scopePath = new URL(self.registration.scope).pathname.replace(/\/$/, '');
   if (
+    url.pathname.startsWith(`${scopePath}/api/`) ||
     url.pathname.startsWith('/api/') ||
-    url.pathname === '/version.json' ||
-    url.pathname === '/sw.js'
+    url.pathname === `${scopePath}/version.json` ||
+    url.pathname === `${scopePath}/sw.js`
   ) {
     return;
   }
@@ -57,7 +60,7 @@ self.addEventListener('fetch', (event) => {
         caches.match(req).then((cached) => {
           if (cached) return cached;
           if (req.mode === 'navigate') {
-            return caches.match('/index.html');
+            return caches.match(`${scopePath}/index.html`);
           }
           return undefined;
         }),
