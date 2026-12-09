@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Coinly",
+    "slug": "coinly",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "coinly",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF8F0"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.coinly.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Coinly 需要访问您的相册以选择账单截图进行 AI 自动识别记账",
+        "NSCameraUsageDescription": "Coinly 需要使用相机拍摄小票或账单进行 AI 自动识别记账",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.coinly.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FF7A00",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single",
+      "name": "Coinly 记账",
+      "shortName": "Coinly",
+      "themeColor": "#FF7A00",
+      "backgroundColor": "#FFF8F0",
+      "display": "standalone"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Coinly 需要访问您的相册以选择账单截图进行 AI 识别记账",
+          "cameraPermission": "Coinly 需要使用相机拍摄小票进行 AI 识别记账"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
